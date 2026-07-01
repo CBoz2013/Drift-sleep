@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drift</title>
+
+<!-- 🍎 iPhone app mode -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Drift">
+<link rel="apple-touch-icon" href="icon.png">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #0f172a, #000);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    gap: 10px;
+}
+
+h1 {
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%,
+        #60a5fa,
+        #38bdf8,
+        #0ea5e9
+    );
+    box-shadow: 0 0 25px rgba(56,189,248,0.25);
+    transition: transform 0.12s ease, box-shadow 0.3s ease, background 1s ease;
+}
+
+.text {
+    font-size: 28px;
+    text-align: center;
+}
+
+.counter {
+    font-size: 16px;
+    opacity: 0.7;
+}
+
+button {
+    margin: 6px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.controls {
+    position: absolute;
+    bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+</style>
+</head>
+
+<body>
+
+<h1>DRIFT</h1>
+
+<div class="circle" id="circle"></div>
+<div class="text" id="text">Choose a pattern</div>
+<div class="counter" id="counter">Cycles: 0</div>
+
+<div class="controls">
+    <button onclick="start478()">4-7-8</button>
+    <button onclick="startBox()">4-4-4-4</button>
+    <button onclick="stop()">Stop</button>
+</div>
+
+<script>
+let interval;
+let cycleCount = 0;
+
+const circle = document.getElementById("circle");
+const text = document.getElementById("text");
+const counter = document.getElementById("counter");
+
+function pulse() {
+    circle.style.transform = "scale(1.65)";
+    circle.style.boxShadow = "0 0 60px rgba(125,211,252,0.55)";
+
+    setTimeout(() => {
+        circle.style.transform = "scale(1.2)";
+        circle.style.boxShadow = "0 0 25px rgba(56,189,248,0.25)";
+    }, 140);
+}
+
+function setGradient(c1, c2, c3) {
+    circle.style.background = `radial-gradient(circle at 30% 30%, ${c1}, ${c2}, ${c3})`;
+}
+
+function breatheIn() {
+    text.innerText = "Breathe In";
+    setGradient("#a78bfa", "#6366f1", "#3b82f6");
+    pulse();
+}
+
+function hold() {
+    text.innerText = "Hold";
+    setGradient("#fbbf24", "#f97316", "#fb7185");
+    pulse();
+}
+
+function breatheOut() {
+    text.innerText = "Breathe Out";
+    setGradient("#34d399", "#10b981", "#059669");
+    pulse();
+}
+
+function incrementCycle() {
+    cycleCount++;
+    counter.innerText = "Cycles: " + cycleCount;
+}
+
+function start478() {
+    stop();
+    let steps = [breatheIn, hold, breatheOut];
+    let times = [4000, 7000, 8000];
+    runCycle(steps, times);
+}
+
+function startBox() {
+    stop();
+    let steps = [breatheIn, hold, breatheOut, hold];
+    let times = [4000, 4000, 4000, 4000];
+    runCycle(steps, times);
+}
+
+function runCycle(steps, times) {
+    let i = 0;
+
+    function next() {
+        steps[i]();
+
+        interval = setTimeout(() => {
+            i = (i + 1) % steps.length;
+            if (i === 0) incrementCycle();
+            next();
+        }, times[i]);
+    }
+
+    next();
+}
+
+function stop() {
+    clearTimeout(interval);
+    cycleCount = 0;
+    counter.innerText = "Cycles: 0";
+    text.innerText = "Stopped";
+    setGradient("#60a5fa", "#38bdf8", "#0ea5e9");
+}
+</script>
+
+</body>
+</html>
