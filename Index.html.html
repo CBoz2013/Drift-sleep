@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 26.2.3.2 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.27in 11.69in; margin: 0.79in }
+		p { margin-bottom: 0.1in; line-height: 115%; background: transparent }
+		pre { font-size: 10pt; font-family: "Liberation Mono", monospace; background: transparent }
+	</style>
+</head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Drift&lt;/title&gt;
+
+&lt;style&gt;
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #0f172a, #000);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+h1 {
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #38bdf8;
+    transition: transform 1s ease-in-out, background 0.5s;
+}
+
+.text {
+    margin-top: 20px;
+    font-size: 28px;
+    text-align: center;
+}
+
+button {
+    margin: 8px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.controls {
+    position: absolute;
+    bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;h1&gt;DRIFT&lt;/h1&gt;
+
+&lt;div class=&quot;circle&quot; id=&quot;circle&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;text&quot; id=&quot;text&quot;&gt;Choose a pattern&lt;/div&gt;
+
+&lt;div class=&quot;controls&quot;&gt;
+    &lt;button onclick=&quot;start478()&quot;&gt;4-7-8&lt;/button&gt;
+    &lt;button onclick=&quot;startBox()&quot;&gt;4-4-4-4&lt;/button&gt;
+    &lt;button onclick=&quot;stop()&quot;&gt;Stop&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+let interval;
+
+const circle = document.getElementById(&quot;circle&quot;);
+const text = document.getElementById(&quot;text&quot;);
+
+/* vibration pulse */
+function pulse() {
+    if (navigator.vibrate) {
+        navigator.vibrate(80);
+    }
+}
+
+/* states */
+function breatheIn() {
+    text.innerText = &quot;Breathe In&quot;;
+    circle.style.background = &quot;#38bdf8&quot;;
+    circle.style.transform = &quot;scale(1.5)&quot;;
+    pulse();
+}
+
+function hold() {
+    text.innerText = &quot;Hold&quot;;
+    circle.style.background = &quot;#fbbf24&quot;;
+    circle.style.transform = &quot;scale(1.5)&quot;;
+    pulse();
+}
+
+function breatheOut() {
+    text.innerText = &quot;Breathe Out&quot;;
+    circle.style.background = &quot;#22c55e&quot;;
+    circle.style.transform = &quot;scale(1)&quot;;
+    pulse();
+}
+
+/* 4-7-8 */
+function start478() {
+    stop();
+
+    let steps = [breatheIn, hold, breatheOut];
+    let times = [4000, 7000, 8000];
+
+    runCycle(steps, times);
+}
+
+/* box breathing */
+function startBox() {
+    stop();
+
+    let steps = [breatheIn, hold, breatheOut, hold];
+    let times = [4000, 4000, 4000, 4000];
+
+    runCycle(steps, times);
+}
+
+/* loop engine */
+function runCycle(steps, times) {
+    let i = 0;
+
+    function next() {
+        steps[i]();
+
+        interval = setTimeout(() =&gt; {
+            i = (i + 1) % steps.length;
+            next();
+        }, times[i]);
+    }
+
+    next();
+}
+
+function stop() {
+    clearTimeout(interval);
+    text.innerText = &quot;Stopped&quot;;
+    circle.style.transform = &quot;scale(1)&quot;;
+    circle.style.background = &quot;#38bdf8&quot;;
+}
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</body>
+</html>
